@@ -1,0 +1,22 @@
+services:
+  gluetun:
+    image: qmcgaw/gluetun
+    container_name: gluetun
+    restart: unless-stopped
+
+    devices:
+      - /dev/net/tun:/dev/net/tun
+
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - 8080:8080
+
+    env_file:
+      - ./.env
+    environment:
+      - FIREWALL=on
+      - DOT=on
+
+    volumes:
+      - ./config:/gluetun

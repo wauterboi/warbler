@@ -1,0 +1,19 @@
+services:
+  qbt:
+    image: qbittorrentofficial/qbittorrent-nox:alpha
+    container_name: qbt
+    restart: unless-stopped
+
+    user: "${USER_UID?Environment variable `USER_UID` is not provided}:${USER_GID?Environment variable `USER_GID` is not provided}"
+
+    network_mode: "container:gluetun"
+
+    env_file:
+    - ./.env
+    environment:
+    - QBT_LEGAL_NOTICE=confirm
+    - UMASK_SET=022
+
+    volumes:
+    - ./config:/config
+    - ${QBT_DOWNLOADS_PATH?Environment variable `QBT_DOWNLOADS_PATH` is not provided}:/downloads

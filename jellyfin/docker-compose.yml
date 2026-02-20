@@ -1,0 +1,20 @@
+services:
+  jellfyin:
+    image: jellyfin/jellyfin
+    container_name: jellyfin
+    restart: unless-stopped
+
+    ports:
+      - 8096:8096/tcp
+      - 7359:7359/udp
+
+    user: "${USER_UID?Environment variable `USER_UID` is not provided}:${USER_GID?Environment variable `USER_GID` is not provided}"
+
+    env_file:
+    - ./.env
+    #environment:
+
+    volumes:
+    - ./config:/config
+    - ${DIR_SHOWS?Environment variable `DIR_SHOWS` is not provided}:/shows
+    - ${DIR_MOVIES?Environment variables `DIR_MOVIES` is not provided}:/movies
